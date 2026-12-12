@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cheap Flights – Find Cheap Flights Worldwide | Cheap Flight</title>
+    <title>Cheap Flight – Find Cheap Flights Worldwide | Vols pas chers</title>
 
-    <meta name="description" content="Find cheap flights and affordable airline tickets worldwide with Cheap Flight. Explore flight deals to Europe, Thailand, Asia and destinations around the world.">
-    <meta name="keywords" content="cheap flights, cheap flight, cheap airline tickets, affordable flights, flight deals, cheap flights to Thailand, cheap flights to Bangkok, cheap flights from France">
+    <meta name="description" content="Find cheap flights and affordable airline tickets worldwide with Cheap Flight. Comparez les vols pas chers vers l'Europe, la Thaïlande et l'Asie.">
+    <meta name="keywords" content="cheap flights, cheap flight, vol pas cher, billet avion pas cher, flights to Thailand, vol Bangkok, cheap flights from France">
     <meta name="robots" content="index, follow">
 
-    <meta property="og:title" content="Cheap Flight – Find Cheap Flights Worldwide">
+    <meta property="og:title" content="Cheap Flight – Find Cheap Flights Worldwide | Vols pas chers">
     <meta property="og:description" content="Explore affordable flights and discover your next destination with Cheap Flight.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://pompui55.github.io/cheapflight-site/icon.png">
@@ -29,7 +29,7 @@
             line-height: 1.6;
         }
 
-        /* Barre de navigation avec rappel du logo */
+        /* Barre de navigation avec rappel du logo et sélecteur FR/EN */
         nav {
             background: rgba(26, 17, 52, 0.96);
             backdrop-filter: blur(8px);
@@ -41,6 +41,8 @@
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .brand {
@@ -64,7 +66,7 @@
 
         .nav-links {
             display: flex;
-            gap: 20px;
+            gap: 18px;
             align-items: center;
         }
 
@@ -78,6 +80,33 @@
 
         .nav-links a:hover {
             color: #ffb703;
+        }
+
+        /* Bouton sélecteur de langue FR / EN */
+        .lang-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 20px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: #e2dcf5;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: #ffb703;
+            color: #1a1134;
         }
 
         /* Bannière Hero avec photo en arrière-plan */
@@ -329,17 +358,21 @@
         <span>CHEAP FLIGHT</span>
     </a>
     <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+        <a href="terms.html" data-i18n="nav_terms">Terms</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" id="btn-fr" onclick="setLanguage('fr')">🇫🇷 FR</button>
+            <button type="button" class="lang-btn active" id="btn-en" onclick="setLanguage('en')">🇬🇧 EN</button>
+        </div>
     </div>
 </nav>
 
 <header>
     <img src="icon.png" alt="Cheap Flight App Icon" class="hero-logo">
-    <h1>Cheap Flights Worldwide</h1>
+    <h1 data-i18n="hero_title">Cheap Flights Worldwide</h1>
 
-    <p>
+    <p data-i18n="hero_subtitle">
         Find cheap flights, affordable airline tickets and great travel options
         with Cheap Flight on iPhone and Android.
     </p>
@@ -365,22 +398,22 @@
 <section>
     <div class="intro-video-grid">
         <div>
-            <h2>Find Cheap Flights in Seconds</h2>
-            <p>
+            <h2 data-i18n="intro_title">Find Cheap Flights in Seconds</h2>
+            <p data-i18n="intro_p1">
                 Looking for cheap flights or affordable airline tickets?
-                <strong>Cheap Flight</strong> helps you compare flight options, track fares and discover
+                Cheap Flight helps you compare flight options, track fares and discover
                 destinations around the world without creating an account.
             </p>
-            <p>
+            <p data-i18n="intro_p2">
                 Whether you are planning a European getaway, a trip to Thailand,
                 an adventure in Asia or your next international journey, Cheap Flight
                 makes it easier to explore available flight options.
             </p>
             <div class="store-buttons" style="justify-content: flex-start;">
-                <a class="btn-store btn-ios" href="https://apps.apple.com/app/id6801769579" target="_blank" rel="noopener">
+                <a class="btn-store btn-ios" href="https://apps.apple.com/app/id6801769579" target="_blank" rel="noopener" data-i18n="btn_iphone">
                      Download for iPhone
                 </a>
-                <a class="btn-store btn-android" style="border: 1px solid #d5ccf2;" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener">
+                <a class="btn-store btn-android" style="border: 1px solid #d5ccf2;" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener" data-i18n="btn_android">
                     ▶ Download for Android
                 </a>
             </div>
@@ -402,36 +435,36 @@
 </section>
 
 <section>
-    <h2>Explore Cheap Flight Destinations</h2>
+    <h2 data-i18n="dest_title">Explore Cheap Flight Destinations</h2>
 
     <div class="grid">
         <div class="dest-card bg-thailand">
-            <h3>Cheap Flights to Thailand</h3>
-            <p>
+            <h3 data-i18n="dest1_title">Cheap Flights to Thailand</h3>
+            <p data-i18n="dest1_desc">
                 Explore flight options for Thailand and discover popular
                 destinations such as Bangkok, Phuket and Chiang Mai.
             </p>
         </div>
 
         <div class="dest-card bg-bangkok">
-            <h3>Cheap Flights to Bangkok</h3>
-            <p>
+            <h3 data-i18n="dest2_title">Cheap Flights to Bangkok</h3>
+            <p data-i18n="dest2_desc">
                 Planning a trip to Bangkok? Compare available flight options
                 and start planning your journey.
             </p>
         </div>
 
         <div class="dest-card bg-europe">
-            <h3>Cheap Flights to Europe</h3>
-            <p>
+            <h3 data-i18n="dest3_title">Cheap Flights to Europe</h3>
+            <p data-i18n="dest3_desc">
                 Discover affordable flight options for European destinations
                 and plan your next city break.
             </p>
         </div>
 
         <div class="dest-card bg-france">
-            <h3>Cheap Flights from France</h3>
-            <p>
+            <h3 data-i18n="dest4_title">Cheap Flights from France</h3>
+            <p data-i18n="dest4_desc">
                 Looking for affordable flights from France?
                 Explore destinations and find flight options for your next trip.
             </p>
@@ -440,27 +473,27 @@
 </section>
 
 <section>
-    <h2>Why Use Cheap Flight?</h2>
+    <h2 data-i18n="why_title">Why Use Cheap Flight?</h2>
 
     <div class="grid">
         <div class="feature-card">
-            <h3>✈️ Explore Flights</h3>
-            <p>
+            <h3 data-i18n="feat1_title">✈️ Explore Flights</h3>
+            <p data-i18n="feat1_desc">
                 Explore available flight options for your next journey across hundreds of airlines.
             </p>
         </div>
 
         <div class="feature-card">
-            <h3>💰 Look for Affordable Fares</h3>
-            <p>
+            <h3 data-i18n="feat2_title">💰 Look for Affordable Fares</h3>
+            <p data-i18n="feat2_desc">
                 Search for affordable travel options and discover destinations
                 that fit your travel budget.
             </p>
         </div>
 
         <div class="feature-card">
-            <h3>🌍 Discover Destinations</h3>
-            <p>
+            <h3 data-i18n="feat3_title">🌍 Discover Destinations</h3>
+            <p data-i18n="feat3_desc">
                 Find inspiration for your next trip around Europe, Asia and
                 the rest of the world.
             </p>
@@ -469,9 +502,9 @@
 </section>
 
 <section class="cta-banner">
-    <h2>Cheap Flights to Thailand and Asia</h2>
+    <h2 data-i18n="cta_title">Cheap Flights to Thailand and Asia</h2>
 
-    <p style="max-width: 720px; margin: 0 auto 24px;">
+    <p style="max-width: 720px; margin: 0 auto 24px;" data-i18n="cta_desc">
         Thailand and Southeast Asia are popular destinations for travelers
         from Europe and around the world. If you are planning a trip to
         Bangkok, Phuket, Chiang Mai or other destinations in Asia, Cheap Flight
@@ -479,25 +512,25 @@
     </p>
 
     <div class="store-buttons">
-        <a class="btn-store btn-ios" href="https://apps.apple.com/app/id6801769579" target="_blank" rel="noopener">
+        <a class="btn-store btn-ios" href="https://apps.apple.com/app/id6801769579" target="_blank" rel="noopener" data-i18n="cta_ios">
              Get it on App Store
         </a>
-        <a class="btn-store btn-android" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener">
+        <a class="btn-store btn-android" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener" data-i18n="cta_android">
             ▶ Get it on Google Play
         </a>
     </div>
 </section>
 
 <section>
-    <h2>Plan Your Next Trip</h2>
+    <h2 data-i18n="plan_title">Plan Your Next Trip</h2>
 
-    <p>
+    <p data-i18n="plan_p1">
         Finding the right flight is an important part of planning a trip.
         Explore different destinations, check available options and prepare
         your next adventure.
     </p>
 
-    <p>
+    <p data-i18n="plan_p2">
         Cheap Flight is available in 7 languages (English, French, Spanish, German, Italian, Portuguese, and Dutch) to help travelers explore flight possibilities quickly and easily.
     </p>
 </section>
@@ -509,26 +542,147 @@
         <img src="icon.png" alt="Cheap Flight">
         <span>Cheap Flight</span>
     </div>
-    <p>© 2026 Cheap Flight — All rights reserved.</p>
+    <p data-i18n="footer_rights">© 2026 Cheap Flight — All rights reserved.</p>
 
     <p>
-        <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html" data-i18n="footer_home">Home</a>
+        <a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="footer_terms">Terms of Service</a>
     </p>
 </footer>
 
 <script>
-    // Redirection intelligente du bouton principal selon l'appareil (iPhone/iPad vs Android)
-    (function() {
-        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
-        var smartBtn = document.getElementById('smartDownloadBtn');
+    const translations = {
+        en: {
+            nav_home: "Home",
+            nav_privacy: "Privacy",
+            nav_terms: "Terms",
+            hero_title: "Cheap Flights Worldwide",
+            hero_subtitle: "Find cheap flights, affordable airline tickets and great travel options with Cheap Flight on iPhone and Android.",
+            intro_title: "Find Cheap Flights in Seconds",
+            intro_p1: "Looking for cheap flights or affordable airline tickets? Cheap Flight helps you compare flight options, track fares and discover destinations around the world without creating an account.",
+            intro_p2: "Whether you are planning a European getaway, a trip to Thailand, an adventure in Asia or your next international journey, Cheap Flight makes it easier to explore available flight options.",
+            btn_iphone: " Download for iPhone",
+            btn_android: "▶ Download for Android",
+            dest_title: "Explore Cheap Flight Destinations",
+            dest1_title: "Cheap Flights to Thailand",
+            dest1_desc: "Explore flight options for Thailand and discover popular destinations such as Bangkok, Phuket and Chiang Mai.",
+            dest2_title: "Cheap Flights to Bangkok",
+            dest2_desc: "Planning a trip to Bangkok? Compare available flight options and start planning your journey.",
+            dest3_title: "Cheap Flights to Europe",
+            dest3_desc: "Discover affordable flight options for European destinations and plan your next city break.",
+            dest4_title: "Cheap Flights from France",
+            dest4_desc: "Looking for affordable flights from France? Explore destinations and find flight options for your next trip.",
+            why_title: "Why Use Cheap Flight?",
+            feat1_title: "✈️ Explore Flights",
+            feat1_desc: "Explore available flight options for your next journey across hundreds of airlines.",
+            feat2_title: "💰 Look for Affordable Fares",
+            feat2_desc: "Search for affordable travel options and discover destinations that fit your travel budget.",
+            feat3_title: "🌍 Discover Destinations",
+            feat3_desc: "Find inspiration for your next trip around Europe, Asia and the rest of the world.",
+            cta_title: "Cheap Flights to Thailand and Asia",
+            cta_desc: "Thailand and Southeast Asia are popular destinations for travelers from Europe and around the world. If you are planning a trip to Bangkok, Phuket, Chiang Mai or other destinations in Asia, Cheap Flight can help you explore available flight possibilities.",
+            cta_ios: " Get it on App Store",
+            cta_android: "▶ Get it on Google Play",
+            plan_title: "Plan Your Next Trip",
+            plan_p1: "Finding the right flight is an important part of planning a trip. Explore different destinations, check available options and prepare your next adventure.",
+            plan_p2: "Cheap Flight is available in 7 languages (English, French, Spanish, German, Italian, Portuguese, and Dutch) to help travelers explore flight possibilities quickly and easily.",
+            footer_rights: "© 2026 Cheap Flight — All rights reserved.",
+            footer_home: "Home",
+            footer_privacy: "Privacy Policy",
+            footer_terms: "Terms of Service",
+            smart_default: "📲 Download Cheap Flight",
+            smart_ios: " Download for iPhone",
+            smart_android: "▶ Download for Android"
+        },
+        fr: {
+            nav_home: "Accueil",
+            nav_privacy: "Confidentialité",
+            nav_terms: "Conditions",
+            hero_title: "Vols pas chers dans le monde entier",
+            hero_subtitle: "Trouvez des billets d'avion au meilleur prix, suivez les tarifs et comparez les vols avec Cheap Flight sur iPhone et Android.",
+            intro_title: "Trouvez un vol pas cher en quelques secondes",
+            intro_p1: "Vous cherchez un billet d'avion abordable ? Cheap Flight vous permet de comparer les offres de vols, de suivre l'évolution des prix et d'explorer des destinations dans le monde entier sans créer de compte.",
+            intro_p2: "Que vous prépariez une escapade en Europe, un voyage en Thaïlande, une aventure en Asie ou votre prochain vol long-courrier, Cheap Flight simplifie toutes vos recherches.",
+            btn_iphone: " Télécharger sur iPhone",
+            btn_android: "▶ Télécharger sur Android",
+            dest_title: "Explorez les destinations populaires",
+            dest1_title: "Vols pas chers vers la Thaïlande",
+            dest1_desc: "Comparez les billets d'avion pour la Thaïlande et découvrez Bangkok, Phuket ou Chiang Mai au meilleur tarif.",
+            dest2_title: "Vols pas chers vers Bangkok",
+            dest2_desc: "Vous préparez un séjour à Bangkok ? Comparez les options de vols disponibles et planifiez votre départ.",
+            dest3_title: "Vols pas chers en Europe",
+            dest3_desc: "Découvrez des tarifs avantageux vers les grandes capitales européennes pour votre prochain week-end.",
+            dest4_title: "Vols pas chers au départ de France",
+            dest4_desc: "Vous partez de Paris, Lyon, Nice ou Marseille ? Trouvez les meilleures offres de vols pour votre prochain voyage.",
+            why_title: "Pourquoi choisir Cheap Flight ?",
+            feat1_title: "✈️ Comparez des centaines de compagnies",
+            feat1_desc: "Explorez en un clin d'œil les vols disponibles et les meilleures combinaisons d'horaires.",
+            feat2_title: "💰 Suivez les meilleurs tarifs",
+            feat2_desc: "Repérez les billets les plus abordables et trouvez des destinations adaptées à votre budget.",
+            feat3_title: "🌍 Vols, hôtels et transports",
+            feat3_desc: "Trouvez l'inspiration pour vos prochains voyages en Europe, en Asie et partout dans le monde.",
+            cta_title: "Vols pas chers vers la Thaïlande et l'Asie",
+            cta_desc: "La Thaïlande et l'Asie du Sud-Est figurent parmi les destinations préférées des voyageurs. Que vous partiez vers Bangkok, Phuket ou Chiang Mai, Cheap Flight vous aide à trouver le meilleur tarif.",
+            cta_ios: " Disponible sur l'App Store",
+            cta_android: "▶ Disponible sur Google Play",
+            plan_title: "Préparez votre prochain voyage",
+            plan_p1: "Trouver le bon billet d'avion est la première étape d'un voyage réussi. Comparez les destinations, vérifiez les tarifs et préparez votre prochaine aventure.",
+            plan_p2: "Cheap Flight est disponible en 7 langues (français, anglais, espagnol, allemand, italien, portugais et néerlandais) pour accompagner tous les voyageurs.",
+            footer_rights: "© 2026 Cheap Flight — Tous droits réservés.",
+            footer_home: "Accueil",
+            footer_privacy: "Politique de confidentialité",
+            footer_terms: "Conditions d'utilisation",
+            smart_default: "📲 Télécharger Cheap Flight",
+            smart_ios: " Télécharger sur iPhone",
+            smart_android: "▶ Télécharger sur Android"
+        }
+    };
+
+    let currentLang = 'en';
+
+    function updateSmartButton(lang) {
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        const smartBtn = document.getElementById('smartDownloadBtn');
+        const t = translations[lang];
         if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
             smartBtn.href = "https://apps.apple.com/app/id6801769579";
-            smartBtn.innerHTML = " Download for iPhone";
+            smartBtn.innerHTML = t.smart_ios;
         } else if (/android/i.test(userAgent)) {
             smartBtn.href = "https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal";
-            smartBtn.innerHTML = "▶ Download for Android";
+            smartBtn.innerHTML = t.smart_android;
+        } else {
+            smartBtn.innerHTML = t.smart_default;
+        }
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('cheapflight_lang', lang);
+        document.documentElement.lang = lang;
+
+        document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+
+        updateSmartButton(lang);
+    }
+
+    // Détection automatique de la langue au démarrage (mémoire locale ou langue du navigateur)
+    (function initLanguage() {
+        const savedLang = localStorage.getItem('cheapflight_lang');
+        if (savedLang && (savedLang === 'fr' || savedLang === 'en')) {
+            setLanguage(savedLang);
+        } else {
+            const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+            setLanguage(browserLang.startsWith('fr') ? 'fr' : 'en');
         }
     })();
 </script>
