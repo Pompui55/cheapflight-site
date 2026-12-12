@@ -1,36 +1,234 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Politique de confidentialité - Cheap Flight</title>
-<style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;line-height:1.6;color:#333}h1{color:#7B2CBF}h2{color:#5A189A}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de confidentialité / Privacy Policy – Cheap Flight</title>
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #1f1f2e;
+            background: #f4f3fa;
+            line-height: 1.65;
+        }
+
+        nav {
+            background: rgba(26, 17, 52, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e2dcf5;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffb703;
+        }
+
+        header {
+            background: 
+                linear-gradient(135deg, rgba(34, 19, 77, 0.88) 0%, rgba(109, 75, 195, 0.82) 100%),
+                url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            padding: 55px 20px 65px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin: 0 0 10px;
+            font-weight: 800;
+        }
+
+        header p {
+            margin: 0;
+            color: #e6dff9;
+            font-size: 16px;
+        }
+
+        main {
+            max-width: 860px;
+            margin: -30px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .legal-card {
+            background: white;
+            padding: 36px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(27, 20, 60, 0.07);
+        }
+
+        h2 {
+            color: #4c2fa0;
+            font-size: 22px;
+            margin-top: 28px;
+            border-bottom: 2px solid #f0ecfa;
+            padding-bottom: 8px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        a.email-link {
+            color: #5b3bb0;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        a.email-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #18112e;
+            color: #d6cff0;
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+        footer a {
+            color: #ffd166;
+            margin: 0 12px;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-<h1>Politique de confidentialité / Privacy Policy</h1>
-<p><em>Dernière mise à jour : 15 août 2026 / Last updated: August 15, 2026</em></p>
 
-<h2>🇫🇷 Français</h2>
-<p><strong>Cheap Flight</strong> respecte votre vie privée.</p>
-<ul>
-<li><strong>Aucune donnée personnelle collectée</strong> : l'application ne demande pas de compte, ne collecte ni ne stocke aucune donnée personnelle sur des serveurs.</li>
-<li><strong>Recherches de vols</strong> : lorsque vous recherchez un vol, seuls les codes des aéroports et les dates sont envoyés à notre partenaire Travelpayouts pour afficher les prix. Aucune information personnelle n'est transmise.</li>
-<li><strong>Stockage local</strong> : vos favoris et préférences (langue) sont enregistrés uniquement sur votre appareil.</li>
-<li><strong>Liens partenaires</strong> : les réservations sont effectuées sur les sites de nos partenaires (Aviasales, 12Go, Hotellook, Booking.com), qui appliquent leurs propres politiques de confidentialité.</li>
-<li><strong>Aucune publicité ciblée</strong>, aucun traceur tiers.</li>
-</ul>
+<nav>
+    <a href="index.html" class="brand">
+        <img src="icon.png" alt="Cheap Flight Logo">
+        <span>CHEAP FLIGHT</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html" class="active">Privacy</a>
+        <a href="terms.html">Terms</a>
+    </div>
+</nav>
 
-<h2>🇬🇧 English</h2>
-<p><strong>Cheap Flight</strong> respects your privacy.</p>
-<ul>
-<li><strong>No personal data collected</strong>: the app requires no account and does not collect or store any personal data on servers.</li>
-<li><strong>Flight searches</strong>: only airport codes and dates are sent to our partner Travelpayouts to display prices. No personal information is transmitted.</li>
-<li><strong>Local storage</strong>: favorites and preferences (language) are stored on your device only.</li>
-<li><strong>Partner links</strong>: bookings are made on partner websites (Aviasales, 12Go, Hotellook, Booking.com), which apply their own privacy policies.</li>
-<li><strong>No targeted ads</strong>, no third-party trackers.</li>
-</ul>
+<header>
+    <h1>Politique de confidentialité / Privacy Policy</h1>
+    <p>Dernière mise à jour : 15 août 2026 / Last updated: August 15, 2026</p>
+</header>
 
-<h2>Contact</h2>
-<p>direction.jmg@gmail.com</p>
+<main>
+    <div class="legal-card">
+        <h2>🇫🇷 Français</h2>
+        <p><strong>Cheap Flight</strong> respecte votre vie privée.</p>
+        <ul>
+            <li><strong>Aucune donnée personnelle collectée</strong> : l'application ne demande pas de compte, ne collecte ni ne stocke aucune donnée personnelle sur des serveurs.</li>
+            <li><strong>Recherches de vols</strong> : lorsque vous recherchez un vol, seuls les codes des aéroports et les dates sont envoyés à notre partenaire Travelpayouts pour afficher les prix. Aucune information personnelle n'est transmise.</li>
+            <li><strong>Stockage local</strong> : vos favoris et préférences (langue) sont enregistrés uniquement sur votre appareil.</li>
+            <li><strong>Liens partenaires</strong> : les réservations sont effectuées sur les sites de nos partenaires (Aviasales, 12Go, Hotellook, Booking.com), qui appliquent leurs propres politiques de confidentialité.</li>
+            <li><strong>Aucune publicité ciblée</strong>, aucun traceur tiers.</li>
+        </ul>
+
+        <h2>🇬🇧 English</h2>
+        <p><strong>Cheap Flight</strong> respects your privacy.</p>
+        <ul>
+            <li><strong>No personal data collected</strong>: the app requires no account and does not collect or store any personal data on servers.</li>
+            <li><strong>Flight searches</strong>: only airport codes and dates are sent to our partner Travelpayouts to display prices. No personal information is transmitted.</li>
+            <li><strong>Local storage</strong>: favorites and preferences (language) are stored on your device only.</li>
+            <li><strong>Partner links</strong>: bookings are made on partner websites (Aviasales, 12Go, Hotellook, Booking.com), which apply their own privacy policies.</li>
+            <li><strong>No targeted ads</strong>, no third-party trackers.</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>
+            <a class="email-link" href="mailto:direction.jmg@gmail.com">direction.jmg@gmail.com</a>
+        </p>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-brand">
+        <img src="icon.png" alt="Cheap Flight">
+        <span>Cheap Flight</span>
+    </div>
+    <p>© 2026 Cheap Flight — All rights reserved.</p>
+    <p>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+    </p>
+</footer>
+
 </body>
 </html>
