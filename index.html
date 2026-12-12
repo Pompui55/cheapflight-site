@@ -7,14 +7,14 @@
     <title>Cheap Flights – Find Cheap Flights Worldwide | Cheap Flight</title>
 
     <meta name="description" content="Find cheap flights and affordable airline tickets worldwide with Cheap Flight. Explore flight deals to Europe, Thailand, Asia and destinations around the world.">
-
     <meta name="keywords" content="cheap flights, cheap flight, cheap airline tickets, affordable flights, flight deals, cheap flights to Thailand, cheap flights to Bangkok, cheap flights from France">
-
     <meta name="robots" content="index, follow">
 
     <meta property="og:title" content="Cheap Flight – Find Cheap Flights Worldwide">
     <meta property="og:description" content="Explore affordable flights and discover your next destination with Cheap Flight.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://pompui55.github.io/cheapflight-site/icon.png">
+    <link rel="icon" type="image/png" href="icon.png">
 
     <style>
         * {
@@ -23,130 +23,389 @@
 
         body {
             margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #222;
-            background: #f7f7fb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: #1f1f2e;
+            background: #f4f3fa;
             line-height: 1.6;
         }
 
-        header {
-            background: #6d4bc3;
+        /* Barre de navigation avec rappel du logo */
+        nav {
+            background: rgba(26, 17, 52, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
             color: white;
-            padding: 55px 20px;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e2dcf5;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ffb703;
+        }
+
+        /* Bannière Hero avec photo en arrière-plan */
+        header {
+            background: 
+                linear-gradient(135deg, rgba(34, 19, 77, 0.86) 0%, rgba(109, 75, 195, 0.78) 100%),
+                url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            padding: 75px 20px 85px;
             text-align: center;
         }
 
+        .hero-logo {
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            margin-bottom: 20px;
+            border: 2px solid rgba(255,255,255,0.25);
+        }
+
         header h1 {
-            font-size: 42px;
-            margin: 0 0 15px;
+            font-size: 44px;
+            margin: 0 0 14px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
         header p {
             font-size: 20px;
-            max-width: 750px;
-            margin: auto;
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #f3effd;
         }
 
-        .button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 14px 25px;
-            background: white;
-            color: #5b3bb0;
+        /* Boutons App Store + Google Play */
+        .store-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .btn-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
             text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+        }
+
+        .btn-store:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+        }
+
+        .btn-ios {
+            background: #111118;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .btn-android {
+            background: white;
+            color: #4c2fa0;
+        }
+
+        .btn-smart {
+            background: linear-gradient(135deg, #ff9f1c, #ff6b00);
+            color: white;
         }
 
         main {
-            max-width: 1000px;
-            margin: auto;
-            padding: 35px 20px;
+            max-width: 1060px;
+            margin: -35px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
         }
 
         section {
             background: white;
-            margin-bottom: 25px;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            margin-bottom: 28px;
+            padding: 36px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(27, 20, 60, 0.07);
         }
 
         h2 {
-            color: #5b3bb0;
+            color: #4c2fa0;
             font-size: 28px;
+            margin-top: 0;
         }
 
-        h3 {
-            color: #333;
+        /* Section présentation + Vidéo YouTube Short */
+        .intro-video-grid {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 32px;
+            align-items: center;
         }
 
+        @media (max-width: 820px) {
+            .intro-video-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 32px;
+            }
+        }
+
+        /* Cartes destinations avec photos en arrière-plan */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
+            gap: 20px;
         }
 
-        .card {
-            padding: 20px;
-            background: #f4f1fb;
-            border-radius: 10px;
+        .dest-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            min-height: 210px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: white;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+            transition: transform 0.25s;
         }
 
+        .dest-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .dest-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18, 11, 41, 0.9) 15%, rgba(18, 11, 41, 0.25) 100%);
+        }
+
+        .dest-card h3, .dest-card p {
+            position: relative;
+            z-index: 2;
+            margin: 0;
+        }
+
+        .dest-card h3 {
+            color: #ffd166;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .dest-card p {
+            font-size: 14.5px;
+            color: #f1eefb;
+        }
+
+        .bg-thailand {
+            background-image: url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80');
+        }
+        .bg-bangkok {
+            background-image: url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80');
+        }
+        .bg-europe {
+            background-image: url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80');
+        }
+        .bg-france {
+            background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80');
+        }
+
+        /* Cartes avantages */
+        .feature-card {
+            padding: 24px;
+            background: #f5f2fc;
+            border-radius: 12px;
+            border-left: 4px solid #6d4bc3;
+        }
+
+        .feature-card h3 {
+            color: #3a2280;
+            margin-top: 0;
+        }
+
+        /* Section Bannière secondaire avec photo */
+        .cta-banner {
+            background: 
+                linear-gradient(135deg, rgba(43, 24, 96, 0.88), rgba(91, 59, 176, 0.84)),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            color: white;
+        }
+
+        /* Footer avec rappel du logo */
         footer {
             text-align: center;
-            padding: 30px 20px;
-            background: #222;
+            padding: 40px 20px;
+            background: #18112e;
+            color: #d6cff0;
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             color: white;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
         }
 
         footer a {
-            color: white;
-            margin: 0 10px;
+            color: #ffd166;
+            margin: 0 12px;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 
 <body>
 
+<nav>
+    <a href="index.html" class="brand">
+        <img src="icon.png" alt="Cheap Flight Logo">
+        <span>CHEAP FLIGHT</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+    </div>
+</nav>
+
 <header>
+    <img src="icon.png" alt="Cheap Flight App Icon" class="hero-logo">
     <h1>Cheap Flights Worldwide</h1>
 
     <p>
         Find cheap flights, affordable airline tickets and great travel options
-        with Cheap Flight.
+        with Cheap Flight on iPhone and Android.
     </p>
 
-    <a class="button"
-       href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal">
-        Download Cheap Flight
-    </a>
+    <div class="store-buttons">
+        <a id="smartDownloadBtn" class="btn-store btn-smart"
+           href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal">
+            📲 Download Cheap Flight
+        </a>
+        <a class="btn-store btn-ios"
+           href="https://apps.apple.com/app/id6801769579" target="_blank" rel="noopener">
+             App Store (iOS)
+        </a>
+        <a class="btn-store btn-android"
+           href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener">
+            ▶ Google Play (Android)
+        </a>
+    </div>
 </header>
 
 <main>
 
 <section>
-    <h2>Find Cheap Flights</h2>
+    <div class="intro-video-grid">
+        <div>
+            <h2>Find Cheap Flights in Seconds</h2>
+            <p>
+                Looking for cheap flights or affordable airline tickets?
+                <strong>Cheap Flight</strong> helps you compare flight options, track fares and discover
+                destinations around the world without creating an account.
+            </p>
+            <p>
+                Whether you are planning a European getaway, a trip to Thailand,
+                an adventure in Asia or your next international journey, Cheap Flight
+                makes it easier to explore available flight options.
+            </p>
+            <div class="store-buttons" style="justify-content: flex-start;">
+                <a class="btn-store btn-ios" href="https://apps.apple.com/app/id6801769579" target="_blank" rel="noopener">
+                     Download for iPhone
+                </a>
+                <a class="btn-store btn-android" style="border: 1px solid #d5ccf2;" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener">
+                    ▶ Download for Android
+                </a>
+            </div>
+        </div>
 
-    <p>
-        Looking for cheap flights or affordable airline tickets?
-        Cheap Flight helps you explore flight options and discover
-        destinations around the world.
-    </p>
-
-    <p>
-        Whether you are planning a European getaway, a trip to Thailand,
-        an adventure in Asia or your next international journey, Cheap Flight
-        makes it easier to explore available flight options.
-    </p>
+        <div style="text-align: center;">
+            <iframe 
+                width="100%" 
+                height="560" 
+                src="https://www.youtube.com/embed/7JWax32m7fM" 
+                title="Cheap Flight - Comparez les vols pas chers" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen
+                style="max-width: 315px; border-radius: 18px; box-shadow: 0 10px 28px rgba(34, 19, 77, 0.22);">
+            </iframe>
+        </div>
+    </div>
 </section>
 
 <section>
     <h2>Explore Cheap Flight Destinations</h2>
 
     <div class="grid">
-
-        <div class="card">
+        <div class="dest-card bg-thailand">
             <h3>Cheap Flights to Thailand</h3>
             <p>
                 Explore flight options for Thailand and discover popular
@@ -154,7 +413,7 @@
             </p>
         </div>
 
-        <div class="card">
+        <div class="dest-card bg-bangkok">
             <h3>Cheap Flights to Bangkok</h3>
             <p>
                 Planning a trip to Bangkok? Compare available flight options
@@ -162,7 +421,7 @@
             </p>
         </div>
 
-        <div class="card">
+        <div class="dest-card bg-europe">
             <h3>Cheap Flights to Europe</h3>
             <p>
                 Discover affordable flight options for European destinations
@@ -170,14 +429,13 @@
             </p>
         </div>
 
-        <div class="card">
+        <div class="dest-card bg-france">
             <h3>Cheap Flights from France</h3>
             <p>
                 Looking for affordable flights from France?
                 Explore destinations and find flight options for your next trip.
             </p>
         </div>
-
     </div>
 </section>
 
@@ -185,51 +443,49 @@
     <h2>Why Use Cheap Flight?</h2>
 
     <div class="grid">
-
-        <div class="card">
+        <div class="feature-card">
             <h3>✈️ Explore Flights</h3>
             <p>
-                Explore available flight options for your next journey.
+                Explore available flight options for your next journey across hundreds of airlines.
             </p>
         </div>
 
-        <div class="card">
+        <div class="feature-card">
             <h3>💰 Look for Affordable Fares</h3>
             <p>
                 Search for affordable travel options and discover destinations
-                that fit your travel plans.
+                that fit your travel budget.
             </p>
         </div>
 
-        <div class="card">
+        <div class="feature-card">
             <h3>🌍 Discover Destinations</h3>
             <p>
                 Find inspiration for your next trip around Europe, Asia and
                 the rest of the world.
             </p>
         </div>
-
     </div>
 </section>
 
-<section>
+<section class="cta-banner">
     <h2>Cheap Flights to Thailand and Asia</h2>
 
-    <p>
+    <p style="max-width: 720px; margin: 0 auto 24px;">
         Thailand and Southeast Asia are popular destinations for travelers
         from Europe and around the world. If you are planning a trip to
         Bangkok, Phuket, Chiang Mai or other destinations in Asia, Cheap Flight
         can help you explore available flight possibilities.
     </p>
 
-    <p>
-        Start your search today and discover your next destination.
-    </p>
-
-    <a class="button"
-       href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal">
-        Get Cheap Flight on Google Play
-    </a>
+    <div class="store-buttons">
+        <a class="btn-store btn-ios" href="https://apps.apple.com/app/id6801769579" target="_blank" rel="noopener">
+             Get it on App Store
+        </a>
+        <a class="btn-store btn-android" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener">
+            ▶ Get it on Google Play
+        </a>
+    </div>
 </section>
 
 <section>
@@ -242,33 +498,40 @@
     </p>
 
     <p>
-        Cheap Flight is designed to help travelers explore flight
-        possibilities quickly and easily.
+        Cheap Flight is available in 7 languages (English, French, Spanish, German, Italian, Portuguese, and Dutch) to help travelers explore flight possibilities quickly and easily.
     </p>
 </section>
 
 </main>
 
 <footer>
-    <p>© 2026 Cheap Flight</p>
+    <div class="footer-brand">
+        <img src="icon.png" alt="Cheap Flight">
+        <span>Cheap Flight</span>
+    </div>
+    <p>© 2026 Cheap Flight — All rights reserved.</p>
 
     <p>
-        <a href="confidentialité.html">Privacy</a>
-        <a href="termes.html">Terms</a>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
     </p>
 </footer>
-    <div style="max-width: 340px; margin: 28px auto; text-align: center;">
-  <iframe 
-    width="100%" 
-    height="600" 
-    src="https://www.youtube.com/embed/7JWax32m7fM" 
-    title="Cheap Flight - Comparez les vols pas chers" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-    allowfullscreen
-    style="border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
-  </iframe>
-</div>
-</body>
 
+<script>
+    // Redirection intelligente du bouton principal selon l'appareil (iPhone/iPad vs Android)
+    (function() {
+        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        var smartBtn = document.getElementById('smartDownloadBtn');
+        if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+            smartBtn.href = "https://apps.apple.com/app/id6801769579";
+            smartBtn.innerHTML = " Download for iPhone";
+        } else if (/android/i.test(userAgent)) {
+            smartBtn.href = "https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal";
+            smartBtn.innerHTML = "▶ Download for Android";
+        }
+    })();
+</script>
+
+</body>
 </html>
