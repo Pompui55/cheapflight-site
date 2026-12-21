@@ -452,6 +452,7 @@
   ]
 }
     </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c7887fc7-1948-4843-91e4-76097c1c1607"></script>
 </head>
 
 <body>
@@ -480,15 +481,15 @@
 
     <div class="store-buttons">
         <a id="smartDownloadBtn" class="btn-store btn-smart"
-           href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal">
+           href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" data-umami-event="clic-android">
             📲 Télécharger Cheap Flight
         </a>
         <a class="btn-store btn-ios"
-           href="https://apps.apple.com/fr/app/cheap-flight-vols-pas-chers/id6801769579" target="_blank" rel="noopener">
+           href="https://apps.apple.com/fr/app/cheap-flight-vols-pas-chers/id6801769579" target="_blank" rel="noopener" data-umami-event="clic-ios">
              App Store (iOS)
         </a>
         <a class="btn-store btn-android"
-           href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener">
+           href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener" data-umami-event="clic-android">
             ▶ Google Play (Android)
         </a>
     </div>
@@ -518,8 +519,8 @@
             <p data-i18n="intro_p1">Vous cherchez un billet d'avion abordable ? Cheap Flight vous permet de comparer les offres de vols, de suivre l'évolution des prix et d'explorer des destinations dans le monde entier sans créer de compte.</p>
             <p data-i18n="intro_p2">Que vous prépariez une escapade en Europe, un voyage en Thaïlande, une aventure en Asie ou votre prochain vol long-courrier, Cheap Flight simplifie toutes vos recherches.</p>
             <div class="store-buttons" style="justify-content: flex-start;">
-                <a class="btn-store btn-ios" href="https://apps.apple.com/fr/app/cheap-flight-vols-pas-chers/id6801769579" target="_blank" rel="noopener" data-i18n="btn_iphone"> Télécharger sur iPhone</a>
-                <a class="btn-store btn-android" style="border: 1px solid #d5ccf2;" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener" data-i18n="btn_android">▶ Télécharger sur Android</a>
+                <a class="btn-store btn-ios" href="https://apps.apple.com/fr/app/cheap-flight-vols-pas-chers/id6801769579" target="_blank" rel="noopener" data-i18n="btn_iphone" data-umami-event="clic-ios"> Télécharger sur iPhone</a>
+                <a class="btn-store btn-android" style="border: 1px solid #d5ccf2;" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener" data-i18n="btn_android" data-umami-event="clic-android">▶ Télécharger sur Android</a>
             </div>
         </div>
 
@@ -597,8 +598,8 @@
     <p style="max-width: 720px; margin: 0 auto 24px;" data-i18n="cta_desc">La Thaïlande et l'Asie du Sud-Est figurent parmi les destinations préférées des voyageurs. Que vous partiez vers Bangkok, Phuket ou Chiang Mai, Cheap Flight vous aide à trouver le meilleur tarif.</p>
 
     <div class="store-buttons">
-        <a class="btn-store btn-ios" href="https://apps.apple.com/fr/app/cheap-flight-vols-pas-chers/id6801769579" target="_blank" rel="noopener" data-i18n="cta_ios"> Disponible sur l'App Store</a>
-        <a class="btn-store btn-android" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener" data-i18n="cta_android">▶ Disponible sur Google Play</a>
+        <a class="btn-store btn-ios" href="https://apps.apple.com/fr/app/cheap-flight-vols-pas-chers/id6801769579" target="_blank" rel="noopener" data-i18n="cta_ios" data-umami-event="clic-ios"> Disponible sur l'App Store</a>
+        <a class="btn-store btn-android" href="https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal" target="_blank" rel="noopener" data-i18n="cta_android" data-umami-event="clic-android">▶ Disponible sur Google Play</a>
     </div>
 </section>
 
@@ -814,9 +815,11 @@
         const t = translations[lang];
         if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
             smartBtn.href = "https://apps.apple.com/fr/app/cheap-flight-vols-pas-chers/id6801769579";
+            smartBtn.dataset.umamiEvent = "clic-ios";
             smartBtn.innerHTML = t.smart_ios;
         } else if (/android/i.test(userAgent)) {
             smartBtn.href = "https://play.google.com/store/apps/details?id=com.pompui.cheapflightfinal";
+            smartBtn.dataset.umamiEvent = "clic-android";
             smartBtn.innerHTML = t.smart_android;
         } else {
             smartBtn.innerHTML = t.smart_default;
